@@ -1,80 +1,149 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ড্যাশবোর্ড — ফাহিম মাহমুদ</title>
-  <link rel="stylesheet" href="./assets/css/style.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html">ফাহিম মাহমুদ</a>
-      <button class="menu-toggle" type="button" data-menu-toggle>মেনু</button>
-      <nav class="nav-links" data-nav-links>
-        <a href="./index.html">হোম</a>
-        <a href="./reader.html?book=trisotta&ch=0">ত্রিসত্তা</a>
-        <a href="./reader.html?book=subrochaya&ch=0">শুভ্রছায়া</a>
-        <a href="./dashboard.html">ড্যাশবোর্ড</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="login-box" class="card" style="max-width:420px;margin:0 auto;">
-      <h1 style="margin:0 0 10px;font-size:20px;">ড্যাশবোর্ড লগইন</h1>
-      <form id="login-form" style="display:grid;gap:10px;">
-        <input id="user" placeholder="ইউজার (ডিফল্ট: 1)" required />
-        <input id="pass" type="password" placeholder="পাসওয়ার্ড (ডিফল্ট: 1)" required />
-        <button class="btn" type="submit">লগইন</button>
-      </form>
-      <p id="login-msg" style="color:#b91c1c;margin:8px 0 0;"></p>
-    </section>
-
-    <section id="panel-box" class="card" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h1 style="margin:0;font-size:20px;">কন্টেন্ট ড্যাশবোর্ড</h1>
-        <button class="btn" type="button" id="logout-btn">লগআউট</button>
-      </div>
-      <form id="post-form" style="display:grid;gap:10px;margin-top:14px;">
-        <input id="post-title" placeholder="শিরোনাম" required />
-        <textarea id="post-body" rows="6" placeholder="লেখা..." required></textarea>
-        <button class="btn" type="submit">সেভ করুন (লোকাল)</button>
-      </form>
-      <div id="posts-list" style="margin-top:16px;"></div>
-    </section>
-  </main>
-
-  <script src="./assets/js/auth.js"></script>
-  <script src="./assets/js/store.js"></script>
-  <script src="./assets/js/app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ড্যাশবোর্ড | ফাহিম মাহমুদ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <script>
-    const loginBox = document.getElementById('login-box');
-    const panelBox = document.getElementById('panel-box');
-    const renderPosts = () => {
-      const posts = FMStore.getCustomPosts();
-      document.getElementById('posts-list').innerHTML = posts.map(p => `<div class="card" style="margin-bottom:8px;"><strong>${p.title}</strong><p style="white-space:pre-line;margin:6px 0 0;">${p.body}</p></div>`).join('');
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Hind Siliguri"', 'sans-serif'], serif: ['"Noto Serif Bengali"', 'serif'] } } }
     };
-    const syncView = () => {
-      const ok = FMAuth.isLoggedIn();
-      loginBox.style.display = ok ? 'none' : 'block';
-      panelBox.style.display = ok ? 'block' : 'none';
-      if (ok) renderPosts();
-    };
-    document.getElementById('login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ok = FMAuth.login(document.getElementById('user').value.trim(), document.getElementById('pass').value);
-      document.getElementById('login-msg').textContent = ok ? '' : 'ভুল ইউজার বা পাসওয়ার্ড';
-      syncView();
-    });
-    document.getElementById('logout-btn').addEventListener('click', () => { FMAuth.logout(); syncView(); });
-    document.getElementById('post-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      FMStore.addCustomPost({ title: document.getElementById('post-title').value.trim(), body: document.getElementById('post-body').value });
-      e.target.reset();
-      renderPosts();
-    });
-    syncView();
   </script>
-</body>
-</html>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-slate-950 dark:text-slate-200 transition-colors duration-300 font-sans antialiased"><header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-stone-200 dark:border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-rose-700 flex items-center justify-center text-white font-bold text-xl">ফা</div>
+      <div>
+        <div class="text-lg font-bold text-stone-900 dark:text-white leading-none">ফাহিম মাহমুদ</div>
+        <div class="text-xs text-stone-500 dark:text-slate-400 mt-0.5">সাহিত্য ও বই পোর্টাল</div>
+      </div>
+    </a>
+    <nav class="hidden md:flex items-center space-x-5 text-sm font-medium">
+      <a href="index.html" class="hover:text-amber-600">হোম</a>
+      <a href="reader.html?book=trisotta&ch=0" class="hover:text-amber-600">ত্রিসত্তা</a>
+      <a href="reader.html?book=subrochaya&ch=0" class="hover:text-amber-600">শুভ্রছায়া</a>
+      <a href="index.html#author-about" class="hover:text-amber-600">পরিচিতি</a>
+      <a href="dashboard.html" class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700">ড্যাশবোর্ড</a>
+    </nav>
+    <div class="flex items-center space-x-1.5">
+      <button onclick="FMStore.setTheme('light')" class="p-2 rounded-lg hover:bg-stone-200 dark:hover:bg-slate-800" title="লাইট"><i class="fas fa-sun"></i></button>
+      <button onclick="FMStore.setTheme('sepia')" class="p-2 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-800 text-amber-800 dark:text-amber-300" title="সেপিয়া"><i class="fas fa-book-open"></i></button>
+      <button onclick="FMStore.setTheme('dark')" class="p-2 rounded-lg hover:bg-stone-200 dark:hover:bg-slate-800" title="ডার্ক"><i class="fas fa-moon"></i></button>
+    </div>
+  </div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-10">
+  <section id="auth-box" class="card-bg rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 p-8 shadow-sm space-y-5">
+    <div class="flex gap-2 text-sm font-semibold">
+      <button onclick="tabAuth('login')" class="px-4 py-2 rounded-xl bg-amber-600 text-white">লগইন</button>
+      <button onclick="tabAuth('reg')" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800">নতুন অ্যাকাউন্ট</button>
+      <button onclick="tabAuth('forgot')" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800">রিকভারি</button>
+    </div>
+    <div id="auth-msg" class="text-sm font-medium text-amber-700 dark:text-amber-300"></div>
+
+    <form id="f-login" onsubmit="onLogin(event)" class="space-y-3">
+      <input id="l-user" required placeholder="ইউজারনেম (ডিফল্ট: 1)" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="l-pass" type="password" required placeholder="পাসওয়ার্ড (ডিফল্ট: 1)" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <button class="w-full py-2.5 rounded-xl bg-amber-600 text-white font-bold">লগইন</button>
+    </form>
+
+    <form id="f-reg" onsubmit="onReg(event)" class="hidden space-y-3">
+      <input id="r-user" required placeholder="নতুন ইউজারনেম" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="r-email" type="email" required placeholder="রিকভারি ইমেইল" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="r-phone" required placeholder="রিকভারি ফোন" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="r-ans" required placeholder="নিরাপত্তা প্রশ্ন উত্তর" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="r-pass" type="password" required placeholder="পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <button class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold">অ্যাকাউন্ট তৈরি করুন</button>
+    </form>
+
+    <div id="f-forgot" class="hidden space-y-3">
+      <input id="rec-id" placeholder="ইউজারনেম / ইমেইল / ফোন" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <input id="rec-ans" placeholder="নিরাপত্তা উত্তর (ডিফল্ট: ত্রিসত্তা)" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <button type="button" onclick="onCode()" class="w-full py-2 rounded-xl bg-stone-800 text-white font-semibold">রিকভারি কোড তৈরি করুন</button>
+      <form onsubmit="onReset(event)" class="space-y-2 pt-2 border-t">
+        <input id="rec-code" required placeholder="৬-ডিজিটের কোড" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+        <input id="rec-pass" type="password" required placeholder="নতুন পাসওয়ার্ড" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+        <button class="w-full py-2.5 rounded-xl bg-amber-600 text-white font-bold">রিসেট করুন</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="dash-box" class="hidden card-bg rounded-3xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 p-8 shadow-sm space-y-6">
+    <div class="flex justify-between items-center">
+      <h1 class="text-2xl font-bold font-serif">লেখক ড্যাশবোর্ড</h1>
+      <button onclick="FMAuth.logout(); sync();" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-sm font-semibold">লগআউট</button>
+    </div>
+    <form onsubmit="onPost(event)" class="space-y-3">
+      <select id="p-cat" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800">
+        <option>বড়গল্প</option><option>ছোটগল্প</option><option>উপন্যাস</option><option>কবিতা</option><option>প্রবন্ধ</option><option>উক্তি</option>
+      </select>
+      <input id="p-title" required placeholder="শিরোনাম / পর্ব" class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800" />
+      <textarea id="p-body" rows="6" required placeholder="লেখা লিখুন..." class="w-full px-4 py-2.5 rounded-xl border bg-stone-50 dark:bg-slate-800"></textarea>
+      <button class="px-6 py-2.5 rounded-xl bg-amber-600 text-white font-bold">সংরক্ষণ করুন</button>
+    </form>
+    <div id="p-list" class="space-y-2"></div>
+  </section>
+</main>
+<footer class="border-t border-stone-200 dark:border-slate-800 mt-16 py-8 text-center text-sm text-stone-500 dark:text-slate-400">
+  <p class="font-semibold text-stone-700 dark:text-slate-300">© সর্বস্বত্ব সংরক্ষিত — ফাহিম মাহমুদ</p>
+  <p class="text-xs mt-1"><a href="dashboard.html" class="underline hover:text-amber-600">লেখক ড্যাশবোর্ড</a> • <a href="index.html" class="underline hover:text-amber-600">হোম</a></p>
+</footer>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function tabAuth(t) {
+    ['login','reg','forgot'].forEach(k => document.getElementById('f-'+k).classList.toggle('hidden', k!==t));
+  }
+  async function onLogin(e) {
+    e.preventDefault();
+    const r = await FMAuth.login(l-user.value, l-pass.value);
+    document.getElementById('auth-msg').textContent = r.ok ? '' : r.message;
+    sync();
+  }
+  async function onReg(e) {
+    e.preventDefault();
+    const r = await FMAuth.register({ username: r-user.value, email: r-email.value, phone: r-phone.value, answer: r-ans.value, password: r-pass.value });
+    document.getElementById('auth-msg').textContent = r.message || 'তৈরি হয়েছে।';
+    sync();
+  }
+  async function onCode() {
+    const r = await FMAuth.createRecoveryCode(document.getElementById('rec-id').value, document.getElementById('rec-ans').value);
+    document.getElementById('auth-msg').textContent = r.ok ? `কোড: ${r.code}` : r.message;
+  }
+  async function onReset(e) {
+    e.preventDefault();
+    const r = await FMAuth.resetPassword(document.getElementById('rec-code').value, document.getElementById('rec-pass').value);
+    document.getElementById('auth-msg').textContent = r.ok ? 'পাসওয়ার্ড রিসেট হয়েছে।' : r.message;
+    if (r.ok) tabAuth('login');
+  }
+  function onPost(e) {
+    e.preventDefault();
+    const posts = FMStore.getCustomPosts();
+    posts.unshift({ category: document.getElementById('p-cat').value, title: document.getElementById('p-title').value, body: document.getElementById('p-body').value });
+    FMStore.saveCustomPosts(posts);
+    e.target.reset();
+    renderPosts();
+  }
+  function renderPosts() {
+    const posts = FMStore.getCustomPosts();
+    document.getElementById('p-list').innerHTML = posts.map(p => `<div class="p-3 rounded-xl border border-stone-200 dark:border-slate-800"><strong>[${FMStore.escapeHTML(p.category)}]</strong> ${FMStore.escapeHTML(p.title)}</div>`).join('');
+  }
+  async function sync() {
+    await FMAuth.ensureDefaultUser();
+    const ok = !!FMAuth.getSession();
+    document.getElementById('auth-box').classList.toggle('hidden', ok);
+    document.getElementById('dash-box').classList.toggle('hidden', !ok);
+    if (ok) renderPosts();
+  }
+  sync();
+</script>
+</body></html>

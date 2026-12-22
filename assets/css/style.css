@@ -1,0 +1,20 @@
+/* Fahim Mahmud Literature Portal - Shared Styles */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.8); }
+
+.reading-content p {
+  margin-bottom: 1.35rem;
+  text-align: justify;
+  line-height: 1.9;
+}
+
+.sepia-mode {
+  background-color: #f4ecd8 !important;
+  color: #433422 !important;
+}
+
+.sepia-mode .card-bg {
+  background-color: #fbf5e6 !important;
+  border-color: #e6d8b8 !important;
+}
